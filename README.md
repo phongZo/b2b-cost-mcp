@@ -11,7 +11,7 @@ Estimate LLM token costs, payment fees, marketplace margins and US company costs
 | `llm` | [LLM token costs](https://apify.com/requisite_epaulet/live-llm-cloud-pricing-mcp) | Standard OpenRouter input and output prices at request time, before other charges. |
 | `payments` | [Payment fees](https://apify.com/requisite_epaulet/b2b-payment-fee-intelligence) | Sample fees and a separate USD exchange-rate snapshot when available. |
 | `ecommerce` | [Seller margins](https://apify.com/requisite_epaulet/ecommerce-seller-margin-mcp) | Illustrative platform, acquisition and fulfillment assumptions. |
-| `tax` | [US LLC costs](https://apify.com/requisite_epaulet/us-llc-tax-mcp) | Sample filing costs and simplified 2026 federal estimates. Check each state's requirements with a professional. |
+| `tax` | [US LLC costs](https://apify.com/requisite_epaulet/us-llc-tax-mcp/input-schema) | Sample filing costs and simplified 2026 federal estimates. Check each state's requirements with a professional. |
 
 ## Compare one model
 
