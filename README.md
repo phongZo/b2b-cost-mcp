@@ -4,6 +4,22 @@ Estimate LLM token costs, payment fees, marketplace margins and US company costs
 
 **Pricing.** Check the linked Store pages before connecting. Each result costs $0.005 at the listed rate, plus an Actor startup charge. Ten results cost $0.05 before startup. Listing tools may start an Actor. You can try the [interactive calculators](https://b2bcosthub.com/) free without an API token.
 
+## Estimate the cost of 1,000 RAG queries for free
+
+From a checkout with Node.js 22 or newer, run this example to compare three models. It reads the [public OpenRouter price catalog](https://openrouter.ai/docs/api/api-reference/models/get-models). No API token or Apify run is needed. Token counts stay on your machine.
+
+```sh
+node examples/rag-budget.mjs 2500 400 1000 > baseline.csv
+node examples/rag-budget.mjs 4500 400 1000 > more-context.csv
+node --test examples/rag-budget.test.mjs
+```
+
+The arguments are input tokens per question, output tokens per answer and number of questions. Each file separates input and output spend. Increasing the prompt by 2,000 tokens per question adds two million input tokens across 1,000 questions. Compare that extra expense with the improvement in answer quality on your own evaluation set.
+
+For example, at $0.05 per million input tokens and $0.40 per million output tokens, the first workload costs $0.125 for input and $0.160 for output. The total is $0.285. The script uses current standard text rates, which may differ from the example. It excludes retrieval, embeddings, retries, cache savings, request fees and infrastructure.
+
+Check the same workload in a browser and adjust monthly traffic in [GPT-5 Nano](https://b2bcosthub.com/calculators/openai-gpt-5-nano-pricing-calculator-enterprise-rag-250m-tokens/#query-cost), [Gemini 2.5 Flash Lite](https://b2bcosthub.com/calculators/google-gemini-2-5-flash-lite-pricing-calculator-enterprise-rag-250m-tokens/#query-cost) or [Claude Haiku 4.5](https://b2bcosthub.com/calculators/anthropic-claude-haiku-4-5-pricing-calculator-enterprise-rag-250m-tokens/#query-cost). At 100,000 questions, the baseline requires 250 million input and 40 million output tokens.
+
 ## Pick a tool
 
 | CLI name | Apify Store | Data and assumptions |
