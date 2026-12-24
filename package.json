@@ -1,0 +1,23 @@
+{
+  "name": "b2b-cost-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MCP server configurations & HTTP client bridge for B2BCostHub financial, tax, LLM pricing, and e-commerce fee calculators.",
+  "homepage": "https://b2bcosthub.com/mcp-api/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phongZo/b2b-cost-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "b2b",
+    "stripe-fees",
+    "llm-pricing",
+    "us-llc-tax",
+    "ecommerce-margins",
+    "apify"
+  ],
+  "license": "MIT"
+}
