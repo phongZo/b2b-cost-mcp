@@ -1,59 +1,47 @@
-# B2B Cost & Fee Intelligence MCP Servers (`b2b-cost-mcp`)
+# B2BCostHub calculator servers
 
-Real-time **Model Context Protocol (MCP)** tools for AI Agents, Claude Desktop, Cursor, Windsurf, and n8n workflows to compute exact B2B payment processing fees, cross-border FX spreads, live LLM token pricing (200+ models), US 50-state LLC & S-Corp statutory taxes, and e-commerce marketplace margins.
+Estimate LLM token costs, payment fees, marketplace margins and US company costs from a terminal or an MCP client. This repository contains a small Node.js client and four connection manifests. The tools run on Apify.
 
- Companion interactive web calculators (1,485+ static benchmarks): **[https://b2bcosthub.com](https://b2bcosthub.com)**
+**Pricing.** Check the linked Store pages before connecting. Each result costs $0.005 at the listed rate, plus an Actor startup charge. Ten results cost $0.05 before startup. Listing tools may start an Actor. You can try the [interactive calculators](https://b2bcosthub.com/) free without an API token.
 
----
+## Pick a tool
 
-## Live Hosted MCP Endpoints & Interactive Calculators
+| CLI name | Apify Store | Data and assumptions |
+| --- | --- | --- |
+| `llm` | [LLM token costs](https://apify.com/requisite_epaulet/live-llm-cloud-pricing-mcp) | Standard OpenRouter input and output prices at request time, before other charges. |
+| `payments` | [Payment fees](https://apify.com/requisite_epaulet/b2b-payment-fee-intelligence) | Sample fees and a separate USD exchange-rate snapshot when available. |
+| `ecommerce` | [Seller margins](https://apify.com/requisite_epaulet/ecommerce-seller-margin-mcp) | Illustrative platform, acquisition and fulfillment assumptions. |
+| `tax` | [US LLC costs](https://apify.com/requisite_epaulet/us-llc-tax-mcp) | Sample filing costs and simplified 2026 federal estimates. Check each state's requirements with a professional. |
 
-| Domain / Cluster | Apify Store & Standby MCP Endpoint | Interactive Web Hub |
-| :--- | :--- | :--- |
-| **1. Payment Gateways, MoR & FX** *(Stripe, Wise, Paddle, Adyen, PayPal, Airwallex, Mercury)* | [`requisite_epaulet/b2b-payment-fee-intelligence`](https://apify.com/requisite_epaulet/b2b-payment-fee-intelligence)<br>`https://requisite-epaulet--b2b-payment-fee-intelligence.apify.actor/mcp` | [Payment Fee Calculators](https://b2bcosthub.com/payments/) & [Global Payroll Hub](https://b2bcosthub.com/payroll/) |
-| **2. Live LLM & Cloud API Pricing** *(200+ live models: OpenAI, Anthropic, Gemini, DeepSeek, Llama)* | [`requisite_epaulet/live-llm-cloud-pricing-mcp`](https://apify.com/requisite_epaulet/live-llm-cloud-pricing-mcp)<br>`https://requisite-epaulet--live-llm-cloud-pricing-mcp.apify.actor/mcp` | [AI & Cloud Cost Benchmarks](https://b2bcosthub.com/ai-cloud/) |
-| **3. US 50-State + DC LLC & S-Corp Taxes** *(Filing fees, annual reports, franchise taxes, W-2 splits)* | [`requisite_epaulet/us-llc-tax-mcp`](https://apify.com/requisite_epaulet/us-llc-tax-mcp)<br>`https://requisite-epaulet--us-llc-tax-mcp.apify.actor/mcp` | [51-Jurisdiction US Tax Matrix](https://b2bcosthub.com/us-tax/) |
-| **4. E-Commerce Seller Margins** *(Shopify Basic/Grow/Advanced, Amazon FBA, TikTok Shop, Walmart, Etsy)* | [`requisite_epaulet/ecommerce-seller-margin-mcp`](https://apify.com/requisite_epaulet/ecommerce-seller-margin-mcp)<br>`https://requisite-epaulet--ecommerce-seller-margin-mcp.apify.actor/mcp` | [E-Commerce Margin Calculators](https://b2bcosthub.com/ecommerce/) |
+## Compare one model
 
----
+Use Node.js 22 or newer. Set `APIFY_TOKEN` through your local environment or secret manager. Keep it out of URLs, source files and chat. Run these commands from a local checkout in a POSIX shell.
 
-## Quick Setup (Claude Desktop / Cursor / Windsurf)
-
-Add any or all of the four Streamable HTTP MCP endpoints to your `mcpServers` configuration (replace `<YOUR_APIFY_TOKEN>` with a free or paid token from [Apify Console](https://console.apify.com/settings/integrations)):
-
-```json
-{
-  "mcpServers": {
-    "b2b-payment-fees": {
-      "url": "https://requisite-epaulet--b2b-payment-fee-intelligence.apify.actor/mcp?token=<YOUR_APIFY_TOKEN>"
-    },
-    "live-llm-pricing": {
-      "url": "https://requisite-epaulet--live-llm-cloud-pricing-mcp.apify.actor/mcp?token=<YOUR_APIFY_TOKEN>"
-    },
-    "us-llc-scorp-tax": {
-      "url": "https://requisite-epaulet--us-llc-tax-mcp.apify.actor/mcp?token=<YOUR_APIFY_TOKEN>"
-    },
-    "ecommerce-margins": {
-      "url": "https://requisite-epaulet--ecommerce-seller-margin-mcp.apify.actor/mcp?token=<YOUR_APIFY_TOKEN>"
-    }
-  }
-}
+```sh
+node bin/cli.mjs llm
+node bin/cli.mjs llm --run '{"modelIds":"openai/gpt-5-nano","monthlyInputTokensMillions":50,"monthlyOutputTokensMillions":15,"maxModels":1}'
 ```
 
-Full tool schemas, REST examples, and machine-readable LLM index:
-- **MCP & API Docs:** [https://b2bcosthub.com/mcp-api/](https://b2bcosthub.com/mcp-api/)
-- **LLM Summary (`llms.txt`):** [https://b2bcosthub.com/llms.txt](https://b2bcosthub.com/llms.txt)
-- **Complete 1,485-Tool Index (`llms-full.txt`):** [https://b2bcosthub.com/llms-full.txt](https://b2bcosthub.com/llms-full.txt)
+The first command prints the input schema. The second requests one billable result. Multiply the input price per million by 50 and the output price per million by 15, then add them to reproduce the monthly estimate. Model availability can change.
 
----
+## Configure a client
 
-## Featured Benchmarks on B2BCostHub
-- [Stripe vs Wise Business Fee Calculator (UK)](https://b2bcosthub.com/calculators/stripe-vs-wise-business-fees-uk/)
-- [Stripe vs Airwallex Cross-Border Fee Calculator](https://b2bcosthub.com/calculators/stripe-vs-airwallex-fees-uk/)
-- [Deel vs Gusto Hiring & EOR Cost Calculator](https://b2bcosthub.com/calculators/deel-vs-gusto-cost-united-states/)
-- [Texas LLC Filing & 5-Year Franchise Tax Calculator](https://b2bcosthub.com/calculators/texas-llc-cost/)
-- [California S-Corp vs LLC Self-Employment Tax Savings Calculator](https://b2bcosthub.com/calculators/california-s-corp-tax-calculator/)
-- [Shopify Basic vs Amazon FBA Seller Profit Margin Calculator](https://b2bcosthub.com/calculators/shopify-basic-vs-amazon-fba-margin-supplements/)
+[Copy a configuration for Cursor or Claude Desktop](https://b2bcosthub.com/mcp-api/#connect). Each file in [servers](./servers) describes one Streamable HTTP endpoint. For a client that supports custom headers, set the Authorization header locally to `Bearer YOUR_APIFY_TOKEN`. The [official registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.b2bcosthub) lists these servers under `com.b2bcosthub`.
 
-## License
-MIT
+| Tool | Remote URL |
+| --- | --- |
+| B2BCostHub LLM Token Costs | `https://requisite-epaulet--live-llm-cloud-pricing-mcp.apify.actor/mcp` |
+| B2BCostHub Payment Fees | `https://requisite-epaulet--b2b-payment-fee-intelligence.apify.actor/mcp` |
+| B2BCostHub Seller Margins | `https://requisite-epaulet--ecommerce-seller-margin-mcp.apify.actor/mcp` |
+| B2BCostHub US LLC Cost Estimates | `https://requisite-epaulet--us-llc-tax-mcp.apify.actor/mcp` |
+
+## Check a result
+
+- [AI and cloud](https://b2bcosthub.com/ai-cloud/)
+- [Payment processing](https://b2bcosthub.com/payments/)
+- [Seller margins](https://b2bcosthub.com/ecommerce/)
+- [US filing scenarios](https://b2bcosthub.com/us-tax/)
+
+The website uses snapshots. Differences in dates, workload, product coverage and fee assumptions affect comparisons. For corrections, contact partner@b2bcosthub.com with the example and public source, omitting any sensitive data.
+
+The files in this repository are available under the [MIT license](./LICENSE).

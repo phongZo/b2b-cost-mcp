@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.b2bcosthub/live-llm-cloud-pricing-mcp",
+  "title": "B2BCostHub LLM Token Costs",
+  "description": "Compare monthly token costs for exact model IDs using OpenRouter rates. Paid Apify tool.",
+  "version": "1.0.4",
+  "websiteUrl": "https://b2bcosthub.com/mcp-api/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://requisite-epaulet--live-llm-cloud-pricing-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Use Bearer followed by a space and your own Apify API token. Usage charges apply.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

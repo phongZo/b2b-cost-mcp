@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.b2bcosthub/us-llc-tax-mcp",
+  "title": "B2BCostHub US LLC Cost Estimates",
+  "description": "Compare sample LLC costs and 2026 federal payroll scenarios. Paid Apify tool. Estimates only.",
+  "version": "1.0.4",
+  "websiteUrl": "https://b2bcosthub.com/mcp-api/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://requisite-epaulet--us-llc-tax-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Use Bearer followed by a space and your own Apify API token. Usage charges apply.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
