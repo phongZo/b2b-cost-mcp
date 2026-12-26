@@ -20,6 +20,14 @@ For example, at $0.05 per million input tokens and $0.40 per million output toke
 
 Check the same workload in a browser and adjust monthly traffic in [GPT-5 Nano](https://b2bcosthub.com/calculators/openai-gpt-5-nano-pricing-calculator-enterprise-rag-250m-tokens/#query-cost), [Gemini 2.5 Flash Lite](https://b2bcosthub.com/calculators/google-gemini-2-5-flash-lite-pricing-calculator-enterprise-rag-250m-tokens/#query-cost) or [Claude Haiku 4.5](https://b2bcosthub.com/calculators/anthropic-claude-haiku-4-5-pricing-calculator-enterprise-rag-250m-tokens/#query-cost). At 100,000 questions, the baseline requires 250 million input and 40 million output tokens.
 
+## Set a monthly token budget
+
+Try our free [Token Budget Planner for LLM Requests](https://www.agensi.io/skills/token-budget-planner-for-llm-requests) with a compatible agent and a free Agensi account. Paste aggregate token counts and prices. Keep API keys and private prompts out of the chat.
+
+> We serve 100,000 requests each month, averaging 2,500 input tokens and 400 output tokens per request. Our rates are $1 per million input tokens and $5 per million output tokens. How can we stay within $400 without shortening answers?
+
+At these example rates, the baseline is $450. Keeping 400 output tokens leaves room for 2,000 input tokens per request on average. See the [calculation and quality check](https://b2bcosthub.com/ai-cloud/#token-budget).
+
 ## Pick a tool
 
 | CLI name | Apify Store | Data and assumptions |
